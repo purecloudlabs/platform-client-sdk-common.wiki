@@ -35,3 +35,27 @@ overrides:
       publishRelease: false
       postRunScripts: []
 ```
+
+# JavaScript SDK
+
+**localConfig.yml**
+
+```yaml
+---
+---
+envVars:
+  jenkinsOverrides:
+    WORKSPACE: "/git"
+    BUILD_NUMBER: 900
+    INCREMENT_POINT: true
+  pureCloud:
+    # Set this to true or provide client credentials to generate notification models
+    EXCLUDE_NOTIFICATIONS: false
+    PURECLOUD_CLIENT_ID: "71190cb9-b81f-4fae-bf4a-8f7fcf94152b"
+    PURECLOUD_CLIENT_SECRET: "nK_iPQ6vt5_YnZ4R3E2UAh-RUSh8G4t-I7ikxGZCuDw"
+    PURECLOUD_ENVIRONMENT: "mypurecloud.com"
+overrides:
+  settings:
+    enableLoggerColor: true
+```
+
