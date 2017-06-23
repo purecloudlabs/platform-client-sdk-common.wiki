@@ -14,6 +14,7 @@ envVars:
     BUILD_NUMBER: 900
     INCREMENT_POINT: true
   pureCloud:
+    # Set this to true or provide client credentials to generate notification models
     EXCLUDE_NOTIFICATIONS: false
     PURECLOUD_CLIENT_ID: "xxx"
     PURECLOUD_CLIENT_SECRET: "xxx"
@@ -29,7 +30,6 @@ overrides:
         args:
         - package
         - "${SDK_REPO}/build"
-        - "$ref": "#/settings/mavenSettingsFilePath"
     postbuild:
       gitCommit: false
       publishRelease: false
