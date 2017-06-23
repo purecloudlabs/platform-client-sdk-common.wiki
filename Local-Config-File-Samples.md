@@ -36,12 +36,11 @@ overrides:
       postRunScripts: []
 ```
 
-# JavaScript SDK
+# JavaScript, .NET, Python, Ruby SDKs
 
 **localConfig.yml**
 
 ```yaml
----
 ---
 envVars:
   jenkinsOverrides:
@@ -58,4 +57,3 @@ overrides:
   settings:
     enableLoggerColor: true
 ```
-
