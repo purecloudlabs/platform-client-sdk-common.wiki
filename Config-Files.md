@@ -98,6 +98,7 @@ The following environment variables are used by the builder script:
 | PURECLOUD_CLIENT_ID | false | Client ID for a client-credentials OAuth client. Required if adding notification classes. |
 | PURECLOUD_CLIENT_SECRET | false | Client secret for a client-credentials OAuth client. Required if adding notification classes. |
 | PURECLOUD_ENVIRONMENT | false | Defaults to `mypurecloud.com`. Set to a different URL to access other PureCloud environments (e.g. `mypurecloud.ie`) |
+| EXCLUDE_NOTIFICATIONS | false | `true` to skip adding notification schemas. Client ID, secret, and environment are not needed if this setting is enabled. |
 
 The following environment variables are set by the script and should not be overwritten:
 
