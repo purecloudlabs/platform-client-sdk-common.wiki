@@ -11,7 +11,7 @@
 1. Create/edit config files
     1. the config file can be edited if needed but the localconfig allows overrides for most properties
     1. a localconfig will likely be needed (see https://github.com/purecloudlabs/platform-client-sdk-common/wiki/Local-Config-File-Samples)
-    1. ensure either the config or localconfig file have the correct `jarPath` for the `swaggerCodegen`
+    1. ensure either the config or localconfig have the correct `jarPath` for the `swaggerCodegen` or the `WORKSPACE` environment variable is set correctly in the localconfig
 1. To build an sdk and run unit tests, 
     1. install `node-gyp` (instructions: https://github.com/nodejs/node-gyp)
         1. on Windows ensure the `Windows 8.1 SDK` is installed
