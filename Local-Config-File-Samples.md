@@ -22,18 +22,8 @@ envVars:
 overrides:
   settings:
     enableLoggerColor: true
-  stageSettings:
-    build:
-      compileScripts:
-      - type: shell
-        path: compile.sh
-        args:
-        - package
-        - "${SDK_REPO}/build"
-    postbuild:
-      gitCommit: false
-      publishRelease: false
-      postRunScripts: []
+    mavenSettingsFilePath: "" 
+    mavenTarget: package
 ```
 
 # JavaScript, .NET, Python, Ruby SDKs
