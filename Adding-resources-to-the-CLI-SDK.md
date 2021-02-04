@@ -1,5 +1,3 @@
-# Adding resources to the CLI
-
 The tasks required to add a resource differ depending on whether the resource will be added as a new command, e.g. `gc users` or a subcommand of an existing command, e.g. `gc users permissions`
 
 ### Adding a resource to preprocess-swagger.js
