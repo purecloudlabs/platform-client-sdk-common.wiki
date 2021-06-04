@@ -1,64 +1,6 @@
 ### Adding a resource to preprocess-swagger.js
 
-In this example, we will add `/api/v2/groups/search` to `gc groups` as `gc groups search`  
-
-Add the resource path to [resourceDefinitions.json](https://github.com/purecloudlabs/platform-client-sdk-common/blob/master/resources/sdk/clisdkclient/resources/resourceDefinitions.json). We want this to be a subcommand of `gc groups` so we'll set the `supercommand` to `groups` and name it as `search`.
-```
-"/api/v2/groups/search": {
-    "name": "search",
-    "supercommand": "groups",
-},
-```
-Names can also be used when adding a new command to override the default API tag in swagger. For example, the default tag for `/api/v2/authorization/divisions` is `authorization` so the name has been provided as `divisions` to give us the `gc divisions` command.  
-It's worth noting that if we had to add another resource under the `/api/v2/groups/search` API such as `/api/v2/groups/search/{groupId}`, it would need to be added explicitly also.
-
-
-### Building the CLI
-This example assumes you are set-up to build per the [instructions](https://github.com/purecloudlabs/platform-client-sdk-common/wiki/Building-Locally)
-
-Run the following command from the root of `platform-client-sdk-common`
-```
-node sdkBuilder.js --sdk clisdkclient
-```
-If all goes well, the built CLI will be in `output/clisdkclient/bin`. Change directory to here and run using `./gc groups`. You should see `search` among the various commands.
-
-### Overriding operationIds in preprocess-swagger.js
-
-Every operation has what's called an operationId in swagger. For `GET /api/v2/groups/search` this is getGroupsSearch. The generation process has been designed to map operations to command names using the following logic:
-* GET of a top-level resource (e.g. /api/v2/users) will become `list`.
-* GET of an individual item (e.g. /api/v2/users/{userId}) will become `get`.
-* POST will become `create`.
-* PUT and PATCH will become `update`. If both methods are available on a path then there will be a naming collision and this will cause a compiler error. This is intentional and the person adding the resource will have to choose appropriate names for the PUT and PATCH commands.
-* DELETE will become `delete`.
-
-We can override that behaviour by setting the command name. Let's assume we want the `GET` method to be named `results` instead of `get`. To do this we change the resource definition in `preprocess-swagger.js` to the following
-```
-"/api/v2/groups/search": {
-    "name": "search",
-    "supercommand": "groups",
-    "get": {
-        "name": "results"
-    },
-    "post": {}
-},
-```
-The reason for adding in the empty "post" definition is when one method is specified, all other methods will be excluded unless explicitly specified also.  
-After rerunning the build, `GET` and `POST` should appear as `results` and `create` respectively under `gc groups search`
-
-### Entity listing pagination for GET resources
-
-Some APIs employ `EntityListing` pagination for GET methods. Pagination support is automatically applied to all API resources with `EntityListing` responses.  
-2 flags are added to these commands:  
-* `--autopaginate` or `-a`. Setting this will cause the CLI to paginate through the API and print the output with all page information stripped
-* `--stream` or `-s`. Setting this will cause the CLI to paginate through the API and print each page as it is fetched retaining page information
-
-## Adding custom commands
-
-In some cases, it may be necessary to create a command that calls multiple API methods to obtain the results, or have totally custom behaviour such as the notifications commands connecting to a WebSocket and printing messages to stdout.  
-
-#### Custom API commands
-
-The [usage commands](https://github.com/purecloudlabs/platform-client-sdk-common/tree/master/resources/sdk/clisdkclient/extensions/cmd/usage) are the best reference for this.  
+The [usage commands](https://github.com/purecloudlabs/platform-client-sdk-common/tree/master/resources/sdk/clisdkclient/extensions/cmd/usage_query) are the best reference for this.  
 
 * Create a folder under [extensions/cmd](https://github.com/purecloudlabs/platform-client-sdk-common/tree/master/resources/sdk/clisdkclient/extensions/cmd) with the name of the command. In the following example, it would be named `mycustomcommand`
 * Create 2 `.go` files in the folder; one with an appropriate name and the other postfixed with `_test`. In the following example, they would be named `mycustomcommandquery.go` and `mycustomcommandquery_test.go`
@@ -196,7 +138,7 @@ import (
 )
 ```
 
-For each `HandWrittenOperation`, write a unit test with the following pattern to have it tested against thee swagger schema
+For each `HandWrittenOperation`, write a unit test with the following pattern to have it tested against the swagger schema
 ```
 func TestMycustomcommandQueryOperation(t *testing.T) {
 	utils.TestAgainstSwaggerDefinition(t, mycustomcommandQueryOperation)
