@@ -1,4 +1,4 @@
-1. Set up swagger-codegen
+1. Set up openapi-generator
     1. Clone https://github.com/purecloudlabs/openapi-generator
     1. In the openapi-generator directory, 
     1. install the java jdk and ensure the `JAVA_HOME` environment variable is set
