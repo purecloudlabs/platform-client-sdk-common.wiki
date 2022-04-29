@@ -15,7 +15,7 @@
     * [logLevel](#loglevel)
     * [extensionsDestination](#extensionsdestination)
     * [swagger](#swagger)
-    * [swaggerCodegen](#swaggercodegen)
+    * [openapi-generator](#openapi-generator)
     * [releaseNoteTemplatePath](#releasenotetemplatepath)
     * [releaseNoteSummaryTemplatePath](#releasenotesummarytemplatepath)
     * [debugConfig](#debugconfig)
@@ -179,17 +179,17 @@ Configuration settings for swagger files
 }
 ```
 
-### swaggerCodegen
+### openapi-generator
 
-Configuration for the swagger-codegen project
+Configuration for the openapi-generator project
 
 #### Properties
 
 * **resourceLanguage** The language to find resources for the build. Used to resolve `${COMMON_ROOT}/resources/sdk/<resourceLanguage>`
-* **codegenLanguage** The codegen language passed to swagger-codegen. Typically the same as resourceLanguage.
-* **jarPath** The path to the swagger-codegen-cli.jar file, including the filename
-* **configFile** The path to the swagger-codegen config file
-* **extraGeneratorOptions** An array of strings of extra options to specify when executing swagger-codegen-cli.jar
+* **codegenLanguage** The codegen language passed to openapi-generator. Typically the same as resourceLanguage
+* **jarPath** The path to the openapi-generator-cli.jar file, including the filename
+* **configFile** The path to the openapi-generator config file
+* **extraGeneratorOptions** An array of strings of extra options to specify when executing openapi-generator-cli.jar
 
 #### Schema
 
@@ -283,7 +283,7 @@ An array of script configurations that will be run at the beginning of the phase
 
 #### compileScripts
 
-An array of script configurations that will be run after generating the SDK source (executing swagger-codegen) and copying extensions to the configured directory.
+An array of script configurations that will be run after generating the SDK source (executing openapi-generator) and copying extensions to the configured directory.
 
 ##### Schema
 
