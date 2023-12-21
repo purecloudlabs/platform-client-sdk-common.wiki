@@ -18,6 +18,6 @@
         1. run the *Visual Studio 2017 Installer* and go to *Individual Components*
         1. select `Windows 8.1 SDK` and install
     1. run `npm install`
-    1. `node sdkBuilder.js --sdk {language}`. 
+    1. `tsx sdkBuilder.ts --sdk {language}`. 
         1. `{language}` options are the folder names located in `/resources/sdk/`
-    1. Run `node sdkBuilder.js` to see CLI options.
+    1. Run `tsx sdkBuilder.ts` to see CLI options.
