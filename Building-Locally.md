@@ -13,10 +13,6 @@
     1. a localconfig will likely be needed (see https://github.com/purecloudlabs/platform-client-sdk-common/wiki/Local-Config-File-Samples)
     1. ensure either the config or localconfig have the correct `jarPath` for the `swaggerCodegen` or the `WORKSPACE` environment variable is set correctly in the localconfig
 1. To build an sdk and run unit tests, 
-    1. install `node-gyp` (instructions: https://github.com/nodejs/node-gyp)
-        1. on Windows ensure the `Windows 8.1 SDK` is installed
-        1. run the *Visual Studio 2017 Installer* and go to *Individual Components*
-        1. select `Windows 8.1 SDK` and install
     1. run `npm install`
     1. `tsx sdkBuilder.ts --sdk {language}`. 
         1. `{language}` options are the folder names located in `/resources/sdk/`
