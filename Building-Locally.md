@@ -3,7 +3,7 @@
     1. In the openapi-generator directory, 
     1. install the java jdk and ensure the `JAVA_HOME` environment variable is set
     1. install maven and ensure the `MAVEN_HOME` environment variable is set
-    1. run `mvn clean package`
+    1. run `mvn clean package` or `mvn clean package -Dmaven.test.skip=true -Dmaven.javadoc.skip=true`
 1. Clone https://github.com/MyPureCloud/platform-client-sdk-common
 1. Create/edit template files
     1. base templates are here: https://github.com/purecloudlabs/openapi-generator/tree/master/modules/openapi-generator/src/main/resources
